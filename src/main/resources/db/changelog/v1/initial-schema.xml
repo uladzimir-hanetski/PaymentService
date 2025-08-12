@@ -22,7 +22,7 @@
                                 user_id: { bsonType: "string" },
                                 status: { bsonType: "string" },
                                 timestamp: { bsonType: "date" },
-                                payment_amount: { bsonType: "int" }
+                                payment_amount: { bsonType: "decimal", minimum: 0 }
                             }
                         },
                         validationAction: "error",
