@@ -1,8 +1,9 @@
 package org.example.paymentservice.config;
 
 import java.util.List;
+import jakarta.annotation.PostConstruct;
 import liquibase.changelog.ChangeSet;
-import org.springframework.beans.factory.InitializingBean;
+import liquibase.exception.LiquibaseException;
 import org.springframework.beans.factory.annotation.Value;
 import liquibase.Contexts;
 import liquibase.Liquibase;
@@ -12,15 +13,15 @@ import liquibase.resource.ClassLoaderResourceAccessor;
 import org.springframework.stereotype.Component;
 
 @Component
-public class LiquibaseConfig implements InitializingBean {
+public class LiquibaseConfig {
     @Value("${spring.data.mongodb.uri}")
     private String mongoUri;
 
     @Value("${spring.liquibase.change-log}")
     private String changeLogPath;
 
-    @Override
-    public void afterPropertiesSet() throws Exception {
+    @PostConstruct
+    public void init() throws LiquibaseException {
         try (Database database = DatabaseFactory.getInstance().openDatabase(
                 mongoUri + "?liquibase=true", null, null, null, null, null)) {
 
