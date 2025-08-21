@@ -33,9 +33,8 @@ public class PaymentController {
     }
 
     @GetMapping("/order_id/{id}")
-    public ResponseEntity<Page<PaymentResponse>> findPaymentsByOrderId(@PathVariable("id") String orderId,
-                                                                       Pageable pageable) {
-        return ResponseEntity.ok().body(paymentService.findPaymentsByOrderId(orderId, pageable));
+    public ResponseEntity<PaymentResponse> findPaymentsByOrderId(@PathVariable("id") String orderId) {
+        return ResponseEntity.ok().body(paymentService.findPaymentByOrderId(orderId));
     }
 
     @GetMapping("/user_id/{id}")

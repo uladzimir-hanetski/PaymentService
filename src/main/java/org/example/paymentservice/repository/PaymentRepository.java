@@ -14,7 +14,6 @@ import java.util.Optional;
 
 @Repository
 public interface PaymentRepository extends MongoRepository<Payment, String> {
-    Page<Payment> findAllByOrderId(String orderId, Pageable pageable);
     Page<Payment> findAllByUserId(String userId, Pageable pageable);
     Page<Payment> findAllByStatusIn(List<PaymentStatus> statuses, Pageable pageable);
 
@@ -23,4 +22,7 @@ public interface PaymentRepository extends MongoRepository<Payment, String> {
             "{ '$group': { '_id': null, 'total': { '$sum': '$payment_amount' } } }"
     })
     Optional<PaymentSum> getTotalSumForPeriod(Instant start, Instant end, List<PaymentStatus> statuses);
+
+    boolean existsByOrderId(String orderId);
+    Optional<Payment> findByOrderId(String orderId);
 }
