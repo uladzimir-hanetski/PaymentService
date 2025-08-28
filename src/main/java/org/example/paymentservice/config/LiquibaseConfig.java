@@ -25,8 +25,7 @@ public class LiquibaseConfig {
         try (Database database = DatabaseFactory.getInstance().openDatabase(
                 mongoUri + "?liquibase=true", null, null, null, null, null)) {
 
-            Liquibase liquibase = new Liquibase(changeLogPath.replace("classpath:", ""),
-                    new ClassLoaderResourceAccessor(), database);
+            Liquibase liquibase = new Liquibase(changeLogPath, new ClassLoaderResourceAccessor(), database);
 
             List<ChangeSet> changeSetsList = liquibase.listUnrunChangeSets(null, null);
             if (!changeSetsList.isEmpty()) {
